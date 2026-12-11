@@ -74,6 +74,14 @@ const std_msgs::msg::Header MessageWrapper::createRosHeader(uint32_t device_time
   {
     header.stamp = convertInsTimeToUnix(device_timestamp);
   }
+  else if (time_reference_ == TimeReference::INS_HOST)
+  {
+    const rclcpp::Time  now       = rclcpp::Clock().now();
+    const int64_t       device_ns = clock_mapper_.unwrap(device_timestamp);
+
+    clock_mapper_.addSample(device_ns, now.nanoseconds());
+    header.stamp = rclcpp::Time(clock_mapper_.toHost(device_ns), now.get_clock_type());
+  }
   else
   {
     header.stamp = rclcpp::Clock().now();

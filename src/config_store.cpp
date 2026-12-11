@@ -198,6 +198,10 @@ void ConfigStore::loadOutputTimeReference(const rclcpp::Node& ref_node_handle, c
   {
     time_reference_ = TimeReference::INS_UNIX;
   }
+  else if (time_reference == "ins_host")
+  {
+    time_reference_ = TimeReference::INS_HOST;
+  }
   else
   {
     rclcpp::exceptions::throw_from_rcl_error(RMW_RET_ERROR, "unknown time reference: " + time_reference);

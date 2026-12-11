@@ -236,6 +236,8 @@
       #
       # "ros" : ROS time (default)
       # "ins_unix" : INS absolute time referenced to UNIX epoch (00:00:00 UTC on 1 January 1970)
+      # "ins_host" : INS device clock mapped onto the ROS (host) clock. Removes the serial/polling
+      #              jitter of "ros" without needing GNSS/UTC. Use it to fuse the IMU with other sensors.
       time_reference: "ros"
 
       # Ros standard output:

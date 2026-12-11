@@ -52,6 +52,7 @@
 #include <sensor_msgs/msg/magnetic_field.hpp>
 #include <sensor_msgs/msg/fluid_pressure.hpp>
 #include <sensor_msgs/msg/time_reference.hpp>
+#include <device_clock_mapper.h>
 #include <sensor_msgs/msg/nav_sat_fix.hpp>
 #include <tf2/LinearMath/Quaternion.hpp>
 #include <tf2_ros/transform_broadcaster.hpp>
@@ -95,6 +96,7 @@ private:
   std::string                         gps_frame_id_;
   bool                                use_enu_;
   TimeReference                       time_reference_;
+  mutable DeviceClockMapper           clock_mapper_;
 
   bool                                odom_enable_;
   bool                                odom_publish_tf_;

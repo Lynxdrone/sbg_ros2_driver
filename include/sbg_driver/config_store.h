@@ -52,6 +52,7 @@ namespace sbg
   {
     ROS = 0,
     INS_UNIX = 1,
+    INS_HOST = 2,   // device clock mapped onto the host (ROS) clock
   };
 
 /*!
